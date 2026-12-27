@@ -1,28 +1,15 @@
 
-// Mobile Navigation Menu
+// Contact Form Functionality
+const contactForm = document.getElementById("contact-form");
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-});
+    const name = contactForm.querySelector(
+        'input[type="text"]'
+    ).value;
 
-// Close menu after clicking a link
+    alert("Thank you, " + name + "! Your message form was submitted successfully.");
 
-const links = document.querySelectorAll(".nav-links a");
-
-links.forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("active");
-    });
-});
-
-// Contact Form
-
-const contactForm = document.getElementById("contactForm");
-const formMessage = document.getElementById("formMessage");
-
-contactForm.addEventListener("submit", function () {
-    formMessage.textContent = "Sending your message...";
+    contactForm.reset();
 });
